@@ -2,16 +2,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-    <link rel="stylesheet" href="{% static 'css/base.css' %}"
+<meta charset="UTF-8">
+<title>Eventify</title>
+<link rel="stylesheet" href="{% static 'css/base.css' %}">
 </head>
-<body>
-    {% include 'app/navbar.html' %}
 
-    {% block content %}
-    <!--pages-->
-    {% endblock content %}
-    <script src="{% static 'js/base.js' %}"></script>
+<body>
+
+{% include 'app/navbar.html' %}
+
+<main class="content-wrapper">
+
+{% if user.is_authenticated %}
+<div class="user-bar">
+    Hi <strong>{{ user.username }}</strong>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="btn btn-danger">Log out</button>
+    </form>
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+</main>
+
+<script src="{% static 'js/base.js' %}"></script>
 </body>
 </html>

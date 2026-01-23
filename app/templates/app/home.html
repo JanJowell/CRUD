@@ -1,6 +1,21 @@
 {% extends 'app/base.html' %}
 {% load static %}
+
 {% block content %}
-    <h1>Hello World</h1>
-<img class="mylogo" src="{% static 'images/Favicon.png' %}">
-{% endblock content %}
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Discover & Manage Events</h1>
+        <p>Create and manage events with ease — powered by Eventify.</p>
+
+        <div class="hero-actions">
+            <a href="{% url 'event' %}" class="btn btn-primary">Browse Events</a>
+            {% if user.is_authenticated %}
+            <a href="{% url 'event_create' %}" class="btn">Create Event</a>
+            {% endif %}
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

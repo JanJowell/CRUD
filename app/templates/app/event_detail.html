@@ -1,0 +1,48 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+
+<div class="event-detail-card">
+
+<div class="event-header">
+    <h1>{{ event.title }}</h1>
+    <span class="event-status">{{ event.status }}</span>
+</div>
+
+<p class="event-description">{{ event.description }}</p>
+
+<div class="event-info-grid">
+    <div>
+        <strong>Date</strong>
+        <p>{{ event.event_date|date:"M d, Y" }}</p>
+    </div>
+
+    <div>
+        <strong>Location</strong>
+        <p>{{ event.location }}</p>
+    </div>
+
+    <div>
+        <strong>Ticket Price</strong>
+        <p>₱{{ event.ticket_price }}</p>
+    </div>
+
+    <div>
+        <strong>Organizer</strong>
+        <p>{{ event.organizer.organizer_name }}</p>
+    </div>
+
+    <div>
+        <strong>Added by</strong>
+        <p>{{ event.user }}</p>
+    </div>
+</div>
+
+<div class="event-actions">
+    <a href="{% url 'event_update' event.pk %}" class="btn">Edit Event</a>
+    <a href="{% url 'event_delete' event.pk %}" class="btn btn-danger">Delete Event</a>
+</div>
+
+</div>
+
+{% endblock %}

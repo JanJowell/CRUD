@@ -1,0 +1,30 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<div class="auth-box">
+
+<h2>Create Account</h2>
+
+<form method="post">
+{% csrf_token %}
+
+<label>Username</label>
+<input type="text" name="username">
+<br>
+<label>Password</label>
+<input type="password" name="password1">
+<br>
+<label>Confirm Password</label>
+<input type="password" name="password2">
+<br>
+<label>Phone Number</label>
+<input type="number" name="phone_number">
+<br>
+<label>Age</label>
+<input type="number" name="age">
+<br>
+<button class="btn btn-primary">Sign Up</button>
+
+</form>
+</div>
+{% endblock %}

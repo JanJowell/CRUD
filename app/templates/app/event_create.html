@@ -1,0 +1,69 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+<div class="card">
+
+<h1>Create Event</h1>
+
+<form method="post">
+{% csrf_token %}
+
+<div class="form-grid">
+
+<div>
+<label>Title</label>
+<input type="text" name="title">
+</div>
+
+<div>
+<label>Description</label>
+<textarea name="description"></textarea>
+</div>
+
+<div>
+<label>Ticket Price</label>
+<input type="number" name="ticket_price">
+</div>
+
+<div>
+<label>Status</label>
+<input type="text" name="status">
+</div>
+
+<div>
+<label>Event Date</label>
+<input type="date" name="event_date">
+</div>
+
+<div>
+<label>Location</label>
+<input type="text" name="location">
+</div>
+
+<div>
+<label>Organizer</label>
+<select name="organizer">
+{% for organizer in organizers %}
+<option value="{{ organizer.pk }}">{{ organizer.organizer_name }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div>
+    <label for="id_user">User</label>
+    <select id="id_user" name="user">
+        {% for user in users %}
+        <option value="{{user.pk}}" {% if user.pk == form.user.value %} selected {% endif %}>
+            {{user}}
+        </option>
+        {% endfor %}
+    </select>
+</div>
+
+</div>
+
+<button class="btn btn-primary">Save Event</button>
+
+</form>
+</div>
+{% endblock %}

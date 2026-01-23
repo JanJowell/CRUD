@@ -1,5 +1,15 @@
-<header>
-    <a href="{% url 'home' %}">Home</a>
-    <a href="{% url 'about' %}">About</a>
-    <a href="{% url 'blog' %}">Blog</a>
-    </header>
+<header class="navbar">
+    <div class="logo">Eventify</div>
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'event' %}">Events</a>
+        <a href="{% url 'about' %}">About</a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'event_create' %}" class="btn btn-primary">Create Event</a>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}" class="btn btn-primary">Sign Up</a>
+        {% endif %}
+    </nav>
+</header>

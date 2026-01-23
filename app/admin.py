@@ -1,4 +1,7 @@
 from django.contrib import admin
-from .models import Post
+from .models import Event, Ticket, Organizer, Booking
 
-admin.site.register(Post)
+admin.site.register(Event)
+admin.site.register(Ticket)
+admin.site.register(Organizer)
+admin.site.register(Booking)

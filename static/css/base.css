@@ -1,8 +1,278 @@
-h1 {
-    color: #4ac1f7;
+/* ======================================================
+   RESET & GLOBALS
+====================================================== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.mylogo {
-    height: 300px;
-    width: auto;
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    color: #0f172a;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ======================================================
+   THEME VARIABLES
+====================================================== */
+:root {
+    /* BRAND */
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #e0e7ff;
+
+    --danger: #dc2626;
+
+    /* NEUTRALS */
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --text-muted: #64748b;
+
+    /* RADIUS */
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 20px;
+
+    /* SHADOWS */
+    --shadow-xs: 0 1px 2px rgba(0,0,0,.04);
+    --shadow-sm: 0 6px 16px rgba(0,0,0,.06);
+    --shadow-md: 0 16px 40px rgba(0,0,0,.08);
+
+    /* MOTION */
+    --transition-fast: .15s ease;
+    --transition: .25s ease;
+}
+
+/* ======================================================
+   LAYOUT
+====================================================== */
+.content-wrapper {
+    padding: 2.5rem 7%;
+}
+
+.card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 2.2rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ======================================================
+   NAVBAR
+====================================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 7%;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar .logo {
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: -.5px;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 1.4rem;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: inherit;
+    font-weight: 600;
+    opacity: .85;
+    transition: var(--transition-fast);
+}
+
+.navbar a:hover {
+    opacity: 1;
+}
+
+/* ======================================================
+   BUTTONS
+====================================================== */
+.btn {
+    padding: .6rem 1.1rem;
+    border-radius: 999px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+    color: white;
+    box-shadow: var(--shadow-xs);
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-sm {
+    padding: .4rem .8rem;
+    font-size: .85rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+}
+
+.btn-sm.danger {
+    color: var(--danger);
+}
+
+/* ======================================================
+   FORMS
+====================================================== */
+form label {
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: .25rem;
+    display: block;
+}
+
+form input,
+form textarea,
+form select {
+    width: 100%;
+    padding: .6rem .7rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: white;
+    transition: var(--transition-fast);
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+}
+
+/* ======================================================
+   TABLES
+====================================================== */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: .9rem;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--text-muted);
+}
+
+/* ======================================================
+   HERO
+====================================================== */
+.hero {
+    background: radial-gradient(circle at top left, #eef2ff, white 60%);
+    border-radius: var(--radius-lg);
+    padding: 4rem;
+    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 2.5rem;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.hero-text p {
+    margin-top: 1.2rem;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+.hero-actions {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+}
+
+/* ======================================================
+   EVENT DETAIL
+====================================================== */
+.event-detail-card {
+    background: var(--card);
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.event-status {
+    background: var(--primary-soft);
+    color: var(--primary-hover);
+    padding: .45rem .9rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+/* ======================================================
+   UTILITIES
+====================================================== */
+.actions {
+    display: flex;
+    gap: .5rem;
+}
+
+.text-muted {
+    color: var(--text-muted);
 }

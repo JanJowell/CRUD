@@ -1,10 +1,10 @@
 {% extends 'app/base.html' %}
 {% load static %}
 {% block content %}
-    <h1>Edit Post</h1>
-    <form action="{% url 'blog_delete' object.pk %}" method="post">
+    <h1>Edit Event</h1>
+    <form action="{% url 'event_delete' event.pk %}" method="post">
         {% csrf_token %}
-        <p> Are you sure you want to delete" {{post.title}}"?</p>
+        <p> Are you sure you want to delete" {{event.title}}"?</p>
         <input type="submit" value="Confirm">
     </form>
 {% endblock content %}

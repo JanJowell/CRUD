@@ -1,0 +1,60 @@
+{% extends 'app/base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+<div class="header-row">
+    <h1>Event Management</h1>
+    <a href="{% url 'event_create' %}" class="btn btn-primary">+ New Event</a>
+</div>
+
+<form method="get" class="search-bar">
+    <input type="text" name="q" placeholder="Search events..." value="{{ search_query }}">
+    <button class="btn">Search</button>
+</form>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Title</th>
+<th>Date</th>
+<th>Location</th>
+<th>Price</th>
+<th>Status</th>
+<th>Organizer</th>
+<th>Added By</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+{% for event in events %}
+<tr>
+<td>{{ event.title }}</td>
+<td>{{ event.event_date|date:"M d, Y" }}</td>
+<td>{{ event.location }}</td>
+<td>₱{{ event.ticket_price }}</td>
+<td><span class="status">{{ event.status }}</span></td>
+<td>{{ event.organizer.organizer_name }}</td>
+<td>{{ event.user }}</td>
+
+<td class="actions">
+<a href="{% url 'event_detail' event.pk %}" class="btn-sm">View</a>
+<a href="{% url 'event_update' event.pk %}" class="btn-sm">Edit</a>
+<a href="{% url 'event_delete' event.pk %}" class="btn-sm danger">Delete</a>
+</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="8">No events found.</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+</div>
+
+{% endblock %}
